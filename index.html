@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hany Gamal Assaf - Electrical & MEP Engineer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a3a5c;
+            --primary-dark: #0f2540;
+            --accent: #e8963e;
+            --accent-light: #f4a94d;
+            --text-dark: #2c3e50;
+            --text-light: #ecf0f1;
+            --bg-light: #f8f9fa;
+            --bg-white: #ffffff;
+            --border: #dde1e7;
+            --shadow: rgba(26, 58, 92, 0.12);
+            --gradient-1: linear-gradient(135deg, #1a3a5c 0%, #2c5f8a 100%);
+            --gradient-2: linear-gradient(135deg, #e8963e 0%, #f4a94d 100%);
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: #eef1f5;
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-light);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 37, 64, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .navbar.scrolled {
+            padding: 0;
+            background: rgba(15, 37, 64, 0.98);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+
+        .nav-logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 15px 0;
+        }
+
+        .nav-logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 18px 15px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            display: block;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            padding: 10px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 60px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .hero-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(232, 150, 62, 0.15);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .particle:nth-child(1) { width: 300px; height: 300px; top: -150px; right: -100px; animation-delay: 0s; }
+        .particle:nth-child(2) { width: 200px; height: 200px; bottom: -100px; left: -50px; animation-delay: 3s; }
+        .particle:nth-child(3) { width: 150px; height: 150px; top: 50%; right: 20%; animation-delay: 6s; }
+        .particle:nth-child(4) { width: 100px; height: 100px; top: 30%; left: 10%; animation-delay: 9s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.15; }
+            50% { transform: translateY(-30px) rotate(180deg); opacity: 0.25; }
+        }
+
+        .hero-content {
+            text-align: center;
+            color: var(--text-light);
+            position: relative;
+            z-index: 2;
+            padding: 40px 20px;
+        }
+
+        .hero-avatar {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: var(--gradient-2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 10px 40px rgba(232, 150, 62, 0.3);
+            border: 4px solid rgba(255,255,255,0.2);
+            animation: pulse-avatar 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse-avatar {
+            0%, 100% { box-shadow: 0 10px 40px rgba(232, 150, 62, 0.3); }
+            50% { box-shadow: 0 10px 60px rgba(232, 150, 62, 0.5); }
+        }
+
+        .hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero-title {
+            font-size: 1.3rem;
+            font-weight: 300;
+            margin-bottom: 25px;
+            color: rgba(255,255,255,0.8);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .hero-summary {
+            max-width: 750px;
+            margin: 0 auto 35px;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.75);
+            font-weight: 300;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(255,255,255,0.6);
+            margin-top: 5px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient-2);
+            color: white;
+            box-shadow: 0 5px 20px rgba(232, 150, 62, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(232, 150, 62, 0.6);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.4);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+            transform: translateY(-3px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 25px;
+            height: 40px;
+            border: 2px solid rgba(255,255,255,0.4);
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .scroll-indicator span::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 2px;
+            animation: scroll-dot 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        @keyframes scroll-dot {
+            0% { opacity: 1; top: 8px; }
+            100% { opacity: 0; top: 20px; }
+        }
+
+        /* Sections */
+        .section {
+            padding: 90px 30px;
+        }
+
+        .section-dark {
+            background: var(--primary-dark);
+            color: var(--text-light);
+        }
+
+        .section-light {
+            background: var(--bg-white);
+        }
+
+        .section-gray {
+            background: var(--bg-light);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-dark .section-header h2 {
+            color: var(--text-light);
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-2);
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: #7f8c8d;
+            font-size: 1rem;
+            margin-top: 20px;
+        }
+
+        .section-dark .section-header p {
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .about-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .info-card {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateX(5px);
+        }
+
+        .info-card .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #95a5a6;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .info-card .value {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .info-card .value a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .info-card .value a:hover {
+            color: var(--accent);
+        }
+
+        .about-text {
+            padding: 20px 0;
+        }
+
+        .about-text h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .about-text p {
+            color: #555;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-category {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .skill-category-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .skill-category h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .skill-item {
+            margin-bottom: 18px;
+        }
+
+        .skill-item-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+        }
+
+        .skill-item-name {
+            color: rgba(255,255,255,0.9);
+            font-weight: 500;
+        }
+
+        .skill-item-percent {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .skill-bar {
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            background: var(--gradient-2);
+            border-radius: 3px;
+            width: 0;
+            transition: width 1.5s ease;
+        }
+
+        /* Experience Section */
+        .timeline {
+            position: relative;
+            padding-left: 50px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--accent), var(--primary));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.6s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -38px;
+            top: 25px;
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 3px solid var(--bg-light);
+            z-index: 2;
+            box-shadow: 0 0 0 4px rgba(232, 150, 62, 0.2);
+        }
+
+        .timeline-item.current .timeline-dot {
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { box-shadow: 0 0 0 4px rgba(232, 150, 62, 0.2); }
+            50% { box-shadow: 0 0 0 8px rgba(232, 150, 62, 0.1); }
+        }
+
+        .timeline-content {
+            background: var(--bg-white);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 5px 30px var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            box-shadow: 0 10px 40px rgba(26, 58, 92, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .timeline-badge {
+            display: inline-block;
+            padding: 4px 14px;
+            background: var(--gradient-2);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .timeline-badge.current-badge {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            animation: glow-badge 2s infinite;
+        }
+
+        @keyframes glow-badge {
+            0%, 100% { box-shadow: 0 0 10px rgba(46, 204, 113, 0.3); }
+            50% { box-shadow: 0 0 20px rgba(46, 204, 113, 0.5); }
+        }
+
+        .timeline-content h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .timeline-company {
+            font-size: 0.95rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .timeline-duration {
+            font-size: 0.85rem;
+            color: #95a5a6;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .timeline-description {
+            color: #555;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .timeline-description ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .timeline-description ul li {
+            padding: 4px 0 4px 22px;
+            position: relative;
+        }
+
+        .timeline-description ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .sub-projects {
+            margin-top: 15px;
+        }
+
+        .sub-project {
+            background: var(--bg-light);
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 12px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .sub-project h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .sub-project .sub-duration {
+            font-size: 0.8rem;
+            color: #95a5a6;
+            margin-bottom: 8px;
+        }
+
+        .sub-project p, .sub-project ul {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .sub-project ul {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3px;
+        }
+
+        .sub-project ul li {
+            padding: 2px 0 2px 18px;
+            position: relative;
+            font-size: 0.83rem;
+        }
+
+        .sub-project ul li::before {
+            content: '⚡';
+            position: absolute;
+            left: 0;
+            font-size: 0.7rem;
+        }
+
+        /* Education Section */
+        .education-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            max-width: 700px;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+        }
+
+        .education-card:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-5px);
+        }
+
+        .edu-icon {
+            width: 80px;
+            height: 80px;
+            min-width: 80px;
+            background: var(--gradient-2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .edu-details h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .edu-details h4 {
+            color: var(--accent);
+            font-size: 1rem;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .edu-details p {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Projects Highlight */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: var(--bg-white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px var(--shadow);
+            transition: all 0.4s ease;
+            border: 1px solid var(--border);
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 50px rgba(26, 58, 92, 0.2);
+        }
+
+        .project-card-header {
+            background: var(--gradient-1);
+            padding: 25px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card-header::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: rgba(232, 150, 62, 0.1);
+            border-radius: 50%;
+        }
+
+        .project-card-header h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-card-header .project-type {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-top: 5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-card-body {
+            padding: 20px 25px;
+        }
+
+        .project-card-body p {
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .project-role {
+            display: inline-block;
+            background: rgba(232, 150, 62, 0.1);
+            color: var(--accent);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            background: var(--bg-white);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 25px var(--shadow);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(26, 58, 92, 0.15);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .contact-card h4 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .contact-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .contact-card a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .contact-card a:hover {
+            color: var(--primary);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-dark);
+            color: rgba(255,255,255,0.5);
+            text-align: center;
+            padding: 30px;
+            font-size: 0.85rem;
+        }
+
+        .footer span {
+            color: var(--accent);
+        }
+
+        /* Print Button */
+        .print-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 55px;
+            height: 55px;
+            background: var(--gradient-2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(232, 150, 62, 0.4);
+            transition: all 0.3s ease;
+            z-index: 999;
+            border: none;
+        }
+
+        .print-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(232, 150, 62, 0.6);
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Back to top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 999;
+            border: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+        }
+
+        .back-to-top:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .back-to-top.show {
+            display: flex;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 55px;
+                left: 0;
+                right: 0;
+                background: var(--primary-dark);
+                flex-direction: column;
+                padding: 20px;
+                gap: 0;
+                transform: translateY(-120%);
+                transition: transform 0.3s ease;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            }
+
+            .nav-links.open {
+                transform: translateY(0);
+            }
+
+            .nav-links a {
+                padding: 12px 15px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-title {
+                font-size: 1rem;
+                letter-spacing: 2px;
+            }
+
+            .hero-stats {
+                gap: 25px;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-info {
+                grid-template-columns: 1fr;
+            }
+
+            .sub-project ul {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 60px 20px;
+            }
+
+            .hero-avatar {
+                width: 120px;
+                height: 120px;
+                font-size: 2.5rem;
+            }
+
+            .education-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .timeline {
+                padding-left: 40px;
+            }
+
+            .timeline-dot {
+                left: -28px;
+            }
+
+            .timeline::before {
+                left: 15px;
+            }
+        }
+
+        @media print {
+            .navbar, .print-btn, .back-to-top, .scroll-indicator, .hero-particles {
+                display: none !important;
+            }
+            .hero {
+                min-height: auto;
+                padding: 40px 20px;
+            }
+            .section {
+                padding: 30px 20px;
+                page-break-inside: avoid;
+            }
+            .timeline-item {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            body {
+                background: white;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">H<span>.</span>ASSAF</a>
+            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-avatar">HG</div>
+            <h1>Hany Gamal <span>Assaf</span></h1>
+            <div class="hero-title">Senior Electrical & MEP Engineer</div>
+            <p class="hero-summary">
+                Electrical & MEP Engineer with 17+ years of progressive experience in mega infrastructure 
+                and tunneling projects including TBM operations, MV/LV power systems, and MEP management. 
+                Proven track record on nationally significant projects such as the Suez Canal Tunnels, 
+                Cairo Metro Line 4, and the 10th of Ramadan Light Rail Transit.
+            </p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="years-count">0</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="projects-count">0</div>
+                    <div class="stat-label">Major Projects</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="companies-count">0</div>
+                    <div class="stat-label">Companies</div>
+                </div>
+            </div>
+            <div class="hero-cta">
+                <a href="#contact" class="btn btn-primary">✉ Contact Me</a>
+                <a href="#experience" class="btn btn-outline">📋 View Experience</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section section-light" id="about">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>About Me</h2>
+                <p>Personal Information & Professional Profile</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-text fade-in">
+                    <h3>Professional Profile</h3>
+                    <p>
+                        A highly skilled and dedicated Electrical & MEP Engineer with extensive hands-on 
+                        experience spanning over 17 years in the engineering and construction industry. 
+                        Specialized in managing electrical systems for mega infrastructure projects, 
+                        including tunnel boring machine (TBM) operations, medium and low voltage power 
+                        distribution, and comprehensive MEP management.
+                    </p>
+                    <p>
+                        Demonstrated expertise in leading multidisciplinary teams, overseeing complex 
+                        station assembly and disassembly operations, and ensuring seamless electrical 
+                        infrastructure delivery for some of Egypt's most significant national projects. 
+                        Committed to engineering excellence, safety standards, and continuous professional 
+                        development.
+                    </p>
+                </div>
+                <div class="about-info fade-in">
+                    <div class="info-card">
+                        <div class="label">Full Name</div>
+                        <div class="value">Hany Gamal Assaf Mohamed</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="label">Date of Birth</div>
+                        <div class="value">10 November 1983</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="label">Location</div>
+                        <div class="value">Abu Hammad, El Sharkia, Egypt</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="label">Email</div>
+                        <div class="value"><a href="mailto:hanyassaf83@gmail.com">hanyassaf83@gmail.com</a></div>
+                    </div>
+                    <div class="info-card">
+                        <div class="label">Phone</div>
+                        <div class="value"><a href="tel:+201125435850">+20 112 543 5850</a></div>
+                    </div>
+                    <div class="info-card">
+                        <div class="label">Degree</div>
+                        <div class="value">B.Sc. Electrical Engineering</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="label">Specialization</div>
+                        <div class="value">Power & Machines</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="label">University</div>
+                        <div class="value">Zagazig University</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section section-dark" id="skills">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Core Competencies</h2>
+                <p>Technical Skills & Professional Expertise</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-category fade-in">
+                    <div class="skill-category-icon">⚡</div>
+                    <h3>Power Systems</h3>
+                    <div class="skill-item">
+                        <div class="skill-item-header">
+                            <span class="skill-item-name">MV & LV Power Distribution</span>
+                            <span class="skill-item-percent">95%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-width="95"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-header">
+                            <span class="skill-item-name">Diesel Power Stations</span>
+                            <span class="skill-item-percent">90%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-width="90"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-header">
+                            <span class="skill-item-name">Electrical Design & Installation</span>
+                            <span class="skill-item-percent">92%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-width="92"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-header">
+                            <span class="skill-item-name">Distribution Boards (LV)</span>
+                            <span class="skill-item-percent">93%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-width="93"></div></div>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <div class="skill-category-icon">🔧</div>
+                    <h3>Automation & Control</h3>
+                    <div class="skill-item">
+                        <div class="skill-item-header">
+                            <span class="skill-item-name">PLC Programming & Troubleshooting</span>
+                            <span class="skill-item-percent">88%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-width="88"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-header">
+                            <span class="skill-item-name">TBM Electrical Systems</span>
+                            <span class="skill-item-percent">90%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-width="90"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-header">
+                            <span class="skill-item-name">Conventional Control Systems</span>
+                            <span class="skill-item-percent">85%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-width="85"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-header">
+                            <span class="skill-item-name">Preventive & Corrective Maintenance</span>
+                            <span class="skill-item-percent">92%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-width="92"></div></div>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <div class="skill-category-icon">🏗️</div>
+                    <h3>MEP & Management</h3>
+                    <div class="skill-item">
+                        <div class="skill-item-header">
+                            <span class="skill-item-name">MEP Project Management</span>
+                            <span class="skill-item-percent">90%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-width="90"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-header">
+                            <span class="skill-item-name">Team Leadership & Coordination</span>
+                            <span class="skill-item-percent">88%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-width="88"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-header">
+                            <span class="skill-item-name">HVAC & Air Conditioning Systems</span>
+                            <span class="skill-item-percent">80%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-width="80"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-header">
+                            <span class="skill-item-name">Low Current Systems</span>
+                            <span class="skill-item-percent">83%</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-width="83"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section section-gray" id="experience">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Professional Experience</h2>
+                <p>Career Journey & Key Responsibilities</p>
+            </div>
+            <div class="timeline">
+
+                <!-- Current Position - Concord -->
+                <div class="timeline-item current fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-badge current-badge">● Current Position</span>
+                        <h3>MEP Manager / Surface Electrical Manager</h3>
+                        <div class="timeline-company">Concord for Engineering and Contracting Company</div>
+                        <div class="timeline-duration">📅 August 2016 – Present</div>
+                        <div class="timeline-description">
+                            <p>Serving in progressively senior roles across multiple mega infrastructure projects:</p>
+                        </div>
+                        <div class="sub-projects">
+                            <div class="sub-project">
+                                <h4>🚇 Great Cairo Metro Line 4 — Lot CP401</h4>
+                                <div class="sub-duration">2021 – Present</div>
+                                <p>Surface Electrical Maintenance Manager for 4 stations with 7 km tunneling scope.</p>
+                            </div>
+                            <div class="sub-project">
+                                <h4>🚉 Badr Train Station — Egyptian National Railways (ENR)</h4>
+                                <div class="sub-duration">2021 – Present</div>
+                                <p>MEP Manager for the complete Badr railway station project.</p>
+                            </div>
+                            <div class="sub-project">
+                                <h4>🚈 10th of Ramadan Light Rail Transit (LRT)</h4>
+                                <div class="sub-duration">2021 – Present</div>
+                                <p>MEP Manager for Shorouk and Badr stations plus two power substations feeding the full project line.</p>
+                            </div>
+                            <div class="sub-project">
+                                <h4>🚇 Ahmed Hamdy (2) Tunnel — Under Suez Canal</h4>
+                                <div class="sub-duration">2019 – 2021</div>
+                                <p>Surface Electrical Manager overseeing all surface station assembly, operation, dismantling, maintenance, and transportation with complete MV and LV infrastructure.</p>
+                            </div>
+                            <div class="sub-project">
+                                <h4>🚇 Ismailia Road Tunnels — Under Suez Canal</h4>
+                                <div class="sub-duration">2016 – 2019</div>
+                                <p><strong>2018–2019:</strong> Electrical Maintenance Manager of stations dismantling, maintenance, packing, and transporting. Systems managed:</p>
+                                <ul>
+                                    <li>Diesel Power Station 20KV/14MW</li>
+                                    <li>STP Separation Treatment Plant</li>
+                                    <li>Grout Batching Plant</li>
+                                    <li>Compressed Air Plant (14 BAR)</li>
+                                    <li>Water Cooling Plant (10 BAR)</li>
+                                    <li>Full Dewatering System</li>
+                                    <li>Ventilation System</li>
+                                    <li>Central Electrical Workshop</li>
+                                </ul>
+                                <p style="margin-top: 8px;"><strong>2016–2018:</strong> TBM Shift Electrical PLC Engineer — maintenance and troubleshooting on TBM during active tunneling under the Suez Canal, plus tunnel services.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ACC -->
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-badge">Previous</span>
+                        <h3>Site Head Section Engineer — Electrical</h3>
+                        <div class="timeline-company">Alexandria Construction Company (ACC) — Talaat Mustafa Group</div>
+                        <div class="timeline-duration">📅 July 2009 – July 2016 &nbsp;|&nbsp; EL REHAB 2 Project</div>
+                        <div class="timeline-description">
+                            <ul>
+                                <li>Led all electrical installation and power feeding for residential buildings across the 7th, 8th, and 10th (Villas) sections</li>
+                                <li>Managed complete electrical systems including power, lighting, air conditioning, and low current systems</li>
+                                <li>Supervised the installation of the main power distributor for the entire 8th section</li>
+                                <li>Coordinated multidisciplinary teams to deliver units on schedule</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MTCC -->
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-badge">Previous</span>
+                        <h3>Electrical Engineer</h3>
+                        <div class="timeline-company">El Misbah Trading & Contracting Company (MTCC)</div>
+                        <div class="timeline-duration">📅 May 2008 – May 2009 &nbsp;|&nbsp; Qassim, Kingdom of Saudi Arabia</div>
+                        <div class="timeline-description">
+                            <ul>
+                                <li>Designed and installed Low Voltage Distribution Boards</li>
+                                <li>Supervised contracting projects for lighting installation and power requirements feeding</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- El Nesma -->
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-badge">Previous</span>
+                        <h3>Electrical Engineer — PLC & Control</h3>
+                        <div class="timeline-company">El Nesma Programming for Designing & Installation</div>
+                        <div class="timeline-duration">📅 May 2007 – May 2008 &nbsp;|&nbsp; New Cairo, Egypt</div>
+                        <div class="timeline-description">
+                            <ul>
+                                <li>Responsible for PLC programming and system design</li>
+                                <li>Implemented conventional control systems for various applications</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Projects Section -->
+    <section class="section section-light" id="projects">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Key Projects Portfolio</h2>
+                <p>Landmark National Infrastructure Projects</p>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card fade-in">
+                    <div class="project-card-header">
+                        <h3>🚇 Great Cairo Metro Line 4</h3>
+                        <div class="project-type">Metro & Tunneling</div>
+                    </div>
+                    <div class="project-card-body">
+                        <p>Lot CP401 comprising 4 stations and 7 km of tunneling. Responsible for all surface electrical maintenance operations and systems integration.</p>
+                        <div class="project-role">Surface Electrical Maintenance Manager</div>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-card-header">
+                        <h3>🚈 10th of Ramadan LRT</h3>
+                        <div class="project-type">Light Rail Transit</div>
+                    </div>
+                    <div class="project-card-body">
+                        <p>MEP management for Shorouk and Badr stations including two power substations feeding the full LRT line. End-to-end MEP delivery.</p>
+                        <div class="project-role">MEP Manager</div>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-card-header">
+                        <h3>🚇 Ismailia Road Tunnels</h3>
+                        <div class="project-type">Suez Canal Crossing</div>
+                    </div>
+                    <div class="project-card-body">
+                        <p>TBM electrical operations under the Suez Canal, progressing to full management of 8+ plant systems including a 20KV/14MW diesel power station.</p>
+                        <div class="project-role">PLC Engineer → Electrical Maintenance Manager</div>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-card-header">
+                        <h3>🚇 Ahmed Hamdy (2) Tunnel</h3>
+                        <div class="project-type">Suez Canal Crossing</div>
+                    </div>
+                    <div class="project-card-body">
+                        <p>Complete surface electrical management including station assembly, operation, dismantling, and transport with all MV/LV electrical infrastructure.</p>
+                        <div class="project-role">Surface Electrical Manager</div>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-card-header">
+                        <h3>🚉 Badr Train Station — ENR</h3>
+                        <div class="project-type">Railway Station</div>
+                    </div>
+                    <div class="project-card-body">
+                        <p>Full MEP management for Badr railway station under the Egyptian National Railways authority. Overseeing all mechanical, electrical, and plumbing systems.</p>
+                        <div class="project-role">MEP Manager</div>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-card-header">
+                        <h3>🏘️ EL REHAB 2 — TMG</h3>
+                        <div class="project-type">Residential Development</div>
+                    </div>
+                    <div class="project-card-body">
+                        <p>Site Head Section Engineer for large-scale residential development across multiple sections, managing all electrical installations and the main power distributor.</p>
+                        <div class="project-role">Site Head Section Engineer</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="section section-dark" id="education">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Education</h2>
+                <p>Academic Background</p>
+            </div>
+            <div class="education-card fade-in">
+                <div class="edu-icon">🎓</div>
+                <div class="edu-details">
+                    <h3>Bachelor of Science in Electrical Engineering</h3>
+                    <h4>Electrical Power & Machines Department</h4>
+                    <p>Zagazig University — Faculty of Engineering</p>
+                    <p>Graduated: May 2006</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section-light" id="contact">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Get In Touch</h2>
+                <p>Feel free to reach out for professional opportunities</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card fade-in">
+                    <div class="contact-icon">📱</div>
+                    <h4>Phone</h4>
+                    <p><a href="tel:+201125435850">+20 112 543 5850</a></p>
+                    <p><a href="tel:+201069544412">+20 106 954 4412</a></p>
+                </div>
+                <div class="contact-card fade-in">
+                    <div class="contact-icon">✉️</div>
+                    <h4>Email</h4>
+                    <p><a href="mailto:hanyassaf83@gmail.com">hanyassaf83@gmail.com</a></p>
+                </div>
+                <div class="contact-card fade-in">
+                    <div class="contact-icon">📍</div>
+                    <h4>Location</h4>
+                    <p>Abu Hammad, El Sharkia<br>Egypt</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 <span>Hany Gamal Assaf</span> — Senior Electrical & MEP Engineer. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Print Button -->
+    <button class="print-btn" onclick="window.print()" title="Print / Download CV">🖨️</button>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()" title="Back to Top">↑</button>
+
+    <script>
+        // Hamburger menu toggle
+        function toggleMenu() {
+            document.getElementById('hamburger').classList.toggle('active');
+            document.getElementById('navLinks').classList.toggle('open');
+        }
+
+        // Close menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('hamburger').classList.remove('active');
+                document.getElementById('navLinks').classList.remove('open');
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // Back to top button
+            const btn = document.getElementById('backToTop');
+            if (window.scrollY > 500) {
+                btn.classList.add('show');
+            } else {
+                btn.classList.remove('show');
+            }
+
+            // Active nav link
+            updateActiveNav();
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Update active navigation link
+        function updateActiveNav() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            let current = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+
+                    // Animate skill bars
+                    const skillBars = entry.target.querySelectorAll('.skill-bar-fill');
+                    skillBars.forEach(bar => {
+                        const width = bar.getAttribute('data-width');
+                        setTimeout(() => {
+                            bar.style.width = width + '%';
+                        }, 300);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in, .timeline-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Counter animation
+        function animateCounter(element, target, duration) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target + '+';
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start) + '+';
+                }
+            }, 16);
+        }
+
+        // Start counters when hero is visible
+        const heroObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(document.getElementById('years-count'), 17, 2000);
+                    animateCounter(document.getElementById('projects-count'), 8, 2000);
+                    animateCounter(document.getElementById('companies-count'), 4, 1500);
+                    heroObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        heroObserver.observe(document.querySelector('.hero'));
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
